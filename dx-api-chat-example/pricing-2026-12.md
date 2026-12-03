@@ -23,3 +23,17 @@ GPT 两项取常规上下文档（不超过 272,000 Token）。举例说，GPT-6
 ## 接入示例
 
 OpenAI 兼容客户端可使用 `https://api.dxlingxiapi.top/v1` 作为 Base URL。从模型广场选定模型和分组，再按示例传入自己的密钥。[站点首页](https://api.dxlingxiapi.top/) · [接入教程](https://api.dxlingxiapi.top/quickstart/) · [本目录示例](README.md)
+
+
+## GPT-6.2 Sol API 价格和首次调用
+
+2026 年 12 月 3 日核对。`gpt-6.2-sol` 按每次请求的完整输入长度选档。表中每格依次为输入价和输出价，单位是元 / 百万 Token，按常规充值 1 元人民币对应 1 个站内美元额度折算。
+
+| 单次输入长度 | GPT 福利组 | GPT Plus 组 | GPT Pro 组 |
+| --- | --- | --- | --- |
+| 272,000 Token 以内（含） | 0.10 / 0.50 | 0.22 / 1.10 | 0.40 / 2.00 |
+| 超过 272,000 Token | 0.20 / 1.00 | 0.44 / 2.20 | 0.80 / 4.00 |
+
+例如，用福利组处理 300,000 个未缓存的输入 Token，再生成 2,000 个输出 Token，预估费用为 `0.30 × 0.20 + 0.002 × 1.00 = 0.062 元`。缓存读写另行计价。
+
+第一次接入时，选定分组，将模型 ID 填为 `gpt-6.2-sol`，发送一句“只回复 OK”。收到回复后，在控制台的用量记录查看这次请求的模型、Token 数和扣费。[打开首次调用教程](https://api.dxlingxiapi.top/quickstart/?utm_source=github&utm_medium=referral&utm_campaign=gpt62_price)
